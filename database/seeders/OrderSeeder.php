@@ -26,7 +26,7 @@ class OrderSeeder extends Seeder
 
         foreach ($customers as $customerIndex => $customer) {
             for ($orderIndex = 0; $orderIndex < random_int(2, 3); $orderIndex++) {
-                $orderNumber = '#' . (1230 + ($customerIndex * 3) + $orderIndex);
+                $orderNumber = '#'.(1230 + ($customerIndex * 3) + $orderIndex);
                 $status = $statuses[($customerIndex + $orderIndex) % count($statuses)];
                 $paymentMethod = $payments[($customerIndex + $orderIndex) % count($payments)];
                 $deliveryMethod = $delivery[$orderIndex % count($delivery)];
@@ -36,7 +36,7 @@ class OrderSeeder extends Seeder
                     'order_number' => $orderNumber,
                     'user_id' => $customer->id,
                     'order_type' => $orderType,
-                    'table_number' => $orderType === 'dine_in' ? 'Table ' . ($orderIndex + 1) : null,
+                    'table_number' => $orderType === 'dine_in' ? 'Table '.($orderIndex + 1) : null,
                     'status' => $status,
                     'payment_method' => $paymentMethod,
                     'delivery_method' => $deliveryMethod,
@@ -83,10 +83,9 @@ class OrderSeeder extends Seeder
                     'method' => $paymentMethod,
                     'status' => $status === 'cancelled' ? 'failed' : ($status === 'pending' ? 'pending' : 'paid'),
                     'amount' => $totalAmount,
-                    'transaction_id' => $status !== 'cancelled' ? 'TXN-' . strtoupper(substr(md5((string) random_int(1, PHP_INT_MAX)), 0, 10)) : null,
+                    'transaction_id' => $status !== 'cancelled' ? 'TXN-'.strtoupper(substr(md5((string) random_int(1, PHP_INT_MAX)), 0, 10)) : null,
                 ]);
             }
         }
     }
 }
-

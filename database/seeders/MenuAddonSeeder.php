@@ -24,4 +24,3 @@ class MenuAddonSeeder extends Seeder
         }
     }
 }
-

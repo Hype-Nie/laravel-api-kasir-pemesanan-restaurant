@@ -43,4 +43,3 @@ class MenuSeeder extends Seeder
         }
     }
 }
-

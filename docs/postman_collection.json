@@ -1,0 +1,201 @@
+{
+  "info": {
+    "name": "Laravel API Kasir - Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "xendit_callback_token",
+      "value": ""
+    },
+    {
+      "key": "id",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{base_url}}/api/auth/register",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Demo User\",\n  \"email\": \"demo@example.com\",\n  \"password\": \"password123\",\n  \"role\": \"customer\",\n  \"phone\": \"08123456789\",\n  \"address\": \"Jakarta\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{base_url}}/api/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"demo@example.com\",\n  \"password\": \"password123\",\n  \"device_token\": \"fcm_token_here\",\n  \"device_type\": \"android\",\n  \"app_version\": \"1.0.0\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": "{{base_url}}/api/auth/logout"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Device Tokens",
+      "item": [
+        {
+          "name": "List",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": "{{base_url}}/api/device-tokens"
+          }
+        },
+        {
+          "name": "Create",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": "{{base_url}}/api/device-tokens",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"device_token\": \"fcm_token_here\",\n  \"device_type\": \"android\",\n  \"app_version\": \"1.0.0\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Deactivate",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": "{{base_url}}/api/device-tokens/{{id}}/deactivate"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Users",
+      "item": [
+        { "name": "List", "request": { "method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{base_url}}/api/users" } },
+        { "name": "Create", "request": { "method": "POST", "header": [{"key": "Content-Type", "value": "application/json"},{"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{base_url}}/api/users", "body": { "mode": "raw", "raw": "{\n  \"name\": \"User A\",\n  \"email\": \"usera@example.com\",\n  \"password\": \"password123\",\n  \"role\": \"customer\"\n}" } } },
+        { "name": "Show", "request": { "method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{base_url}}/api/users/{{id}}" } },
+        { "name": "Update", "request": { "method": "PUT", "header": [{"key": "Content-Type", "value": "application/json"},{"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{base_url}}/api/users/{{id}}", "body": { "mode": "raw", "raw": "{\n  \"name\": \"User A Updated\"\n}" } } },
+        { "name": "Delete", "request": { "method": "DELETE", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{base_url}}/api/users/{{id}}" } }
+      ]
+    },
+    {
+      "name": "Categories",
+      "item": [
+        { "name": "List", "request": { "method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{base_url}}/api/categories" } },
+        { "name": "Create", "request": { "method": "POST", "header": [{"key": "Content-Type", "value": "application/json"},{"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{base_url}}/api/categories", "body": { "mode": "raw", "raw": "{\n  \"name\": \"Food\",\n  \"description\": \"Main dishes\"\n}" } } },
+        { "name": "Show", "request": { "method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{base_url}}/api/categories/{{id}}" } },
+        { "name": "Update", "request": { "method": "PUT", "header": [{"key": "Content-Type", "value": "application/json"},{"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{base_url}}/api/categories/{{id}}", "body": { "mode": "raw", "raw": "{\n  \"description\": \"Updated\"\n}" } } },
+        { "name": "Delete", "request": { "method": "DELETE", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{base_url}}/api/categories/{{id}}" } }
+      ]
+    },
+    {
+      "name": "Menus",
+      "item": [
+        { "name": "List", "request": { "method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{base_url}}/api/menus" } },
+        { "name": "Create", "request": { "method": "POST", "header": [{"key": "Content-Type", "value": "application/json"},{"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{base_url}}/api/menus", "body": { "mode": "raw", "raw": "{\n  \"category_id\": 1,\n  \"name\": \"Nasi Goreng\",\n  \"price\": 15000,\n  \"is_available\": true\n}" } } },
+        { "name": "Show", "request": { "method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{base_url}}/api/menus/{{id}}" } },
+        { "name": "Update", "request": { "method": "PUT", "header": [{"key": "Content-Type", "value": "application/json"},{"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{base_url}}/api/menus/{{id}}", "body": { "mode": "raw", "raw": "{\n  \"price\": 20000\n}" } } },
+        { "name": "Delete", "request": { "method": "DELETE", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{base_url}}/api/menus/{{id}}" } }
+      ]
+    },
+    {
+      "name": "Addons",
+      "item": [
+        { "name": "List", "request": { "method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{base_url}}/api/addons" } },
+        { "name": "Create", "request": { "method": "POST", "header": [{"key": "Content-Type", "value": "application/json"},{"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{base_url}}/api/addons", "body": { "mode": "raw", "raw": "{\n  \"name\": \"Extra Cheese\",\n  \"price\": 5000,\n  \"type\": \"Extra\",\n  \"is_available\": true\n}" } } },
+        { "name": "Show", "request": { "method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{base_url}}/api/addons/{{id}}" } },
+        { "name": "Update", "request": { "method": "PUT", "header": [{"key": "Content-Type", "value": "application/json"},{"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{base_url}}/api/addons/{{id}}", "body": { "mode": "raw", "raw": "{\n  \"price\": 6000\n}" } } },
+        { "name": "Delete", "request": { "method": "DELETE", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{base_url}}/api/addons/{{id}}" } }
+      ]
+    },
+    {
+      "name": "Menu Addons",
+      "item": [
+        { "name": "List", "request": { "method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{base_url}}/api/menu-addons" } },
+        { "name": "Create", "request": { "method": "POST", "header": [{"key": "Content-Type", "value": "application/json"},{"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{base_url}}/api/menu-addons", "body": { "mode": "raw", "raw": "{\n  \"menu_id\": 1,\n  \"addon_id\": 1\n}" } } },
+        { "name": "Show", "request": { "method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{base_url}}/api/menu-addons/{{id}}" } },
+        { "name": "Update", "request": { "method": "PUT", "header": [{"key": "Content-Type", "value": "application/json"},{"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{base_url}}/api/menu-addons/{{id}}", "body": { "mode": "raw", "raw": "{\n  \"menu_id\": 1,\n  \"addon_id\": 2\n}" } } },
+        { "name": "Delete", "request": { "method": "DELETE", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{base_url}}/api/menu-addons/{{id}}" } }
+      ]
+    },
+    {
+      "name": "Orders",
+      "item": [
+        { "name": "List", "request": { "method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{base_url}}/api/orders" } },
+        { "name": "Create", "request": { "method": "POST", "header": [{"key": "Content-Type", "value": "application/json"},{"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{base_url}}/api/orders", "body": { "mode": "raw", "raw": "{\n  \"order_number\": \"INV-0001\",\n  \"user_id\": 1,\n  \"order_type\": \"dine_in\",\n  \"status\": \"pending\",\n  \"payment_method\": \"cash\",\n  \"delivery_method\": \"pick_up\",\n  \"total_amount\": 100000\n}" } } },
+        { "name": "Show", "request": { "method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{base_url}}/api/orders/{{id}}" } },
+        { "name": "Update", "request": { "method": "PUT", "header": [{"key": "Content-Type", "value": "application/json"},{"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{base_url}}/api/orders/{{id}}", "body": { "mode": "raw", "raw": "{\n  \"status\": \"accepted\"\n}" } } },
+        { "name": "Delete", "request": { "method": "DELETE", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{base_url}}/api/orders/{{id}}" } }
+      ]
+    },
+    {
+      "name": "Order Items",
+      "item": [
+        { "name": "List", "request": { "method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{base_url}}/api/order-items" } },
+        { "name": "Create", "request": { "method": "POST", "header": [{"key": "Content-Type", "value": "application/json"},{"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{base_url}}/api/order-items", "body": { "mode": "raw", "raw": "{\n  \"order_id\": 1,\n  \"menu_id\": 1,\n  \"quantity\": 2,\n  \"unit_price\": 15000,\n  \"subtotal\": 30000\n}" } } },
+        { "name": "Show", "request": { "method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{base_url}}/api/order-items/{{id}}" } },
+        { "name": "Update", "request": { "method": "PUT", "header": [{"key": "Content-Type", "value": "application/json"},{"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{base_url}}/api/order-items/{{id}}", "body": { "mode": "raw", "raw": "{\n  \"quantity\": 3\n}" } } },
+        { "name": "Delete", "request": { "method": "DELETE", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{base_url}}/api/order-items/{{id}}" } }
+      ]
+    },
+    {
+      "name": "Order Item Addons",
+      "item": [
+        { "name": "List", "request": { "method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{base_url}}/api/order-item-addons" } },
+        { "name": "Create", "request": { "method": "POST", "header": [{"key": "Content-Type", "value": "application/json"},{"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{base_url}}/api/order-item-addons", "body": { "mode": "raw", "raw": "{\n  \"order_item_id\": 1,\n  \"addon_id\": 1,\n  \"addon_price\": 5000\n}" } } },
+        { "name": "Show", "request": { "method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{base_url}}/api/order-item-addons/{{id}}" } },
+        { "name": "Update", "request": { "method": "PUT", "header": [{"key": "Content-Type", "value": "application/json"},{"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{base_url}}/api/order-item-addons/{{id}}", "body": { "mode": "raw", "raw": "{\n  \"addon_price\": 6000\n}" } } },
+        { "name": "Delete", "request": { "method": "DELETE", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{base_url}}/api/order-item-addons/{{id}}" } }
+      ]
+    },
+    {
+      "name": "Payments",
+      "item": [
+        { "name": "List", "request": { "method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{base_url}}/api/payments" } },
+        { "name": "Create", "request": { "method": "POST", "header": [{"key": "Content-Type", "value": "application/json"},{"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{base_url}}/api/payments", "body": { "mode": "raw", "raw": "{\n  \"order_id\": 1,\n  \"method\": \"cash\",\n  \"amount\": 100000\n}" } } },
+        { "name": "Xendit Checkout", "request": { "method": "POST", "header": [{"key": "Content-Type", "value": "application/json"},{"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{base_url}}/api/payments/xendit/checkout", "body": { "mode": "raw", "raw": "{\n  \"order_id\": 1,\n  \"success_redirect_url\": \"https://example.com/success\",\n  \"failure_redirect_url\": \"https://example.com/failed\"\n}" } } },
+        { "name": "Xendit Webhook", "request": { "method": "POST", "header": [{"key": "Content-Type", "value": "application/json"},{"key": "x-callback-token", "value": "{{xendit_callback_token}}"}], "url": "{{base_url}}/api/payments/xendit/webhook", "body": { "mode": "raw", "raw": "{\n  \"id\": \"inv-123\",\n  \"external_id\": \"order-1-20260522120000\",\n  \"status\": \"PAID\",\n  \"amount\": 100000,\n  \"payment_channel\": \"BCA\"\n}" } } },
+        { "name": "Show", "request": { "method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{base_url}}/api/payments/{{id}}" } },
+        { "name": "Update", "request": { "method": "PUT", "header": [{"key": "Content-Type", "value": "application/json"},{"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{base_url}}/api/payments/{{id}}", "body": { "mode": "raw", "raw": "{\n  \"status\": \"paid\"\n}" } } },
+        { "name": "Delete", "request": { "method": "DELETE", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{base_url}}/api/payments/{{id}}" } }
+      ]
+    }
+  ]
+}
